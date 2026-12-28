@@ -162,6 +162,12 @@ To recolour or resize icons from JavaScript without a build step, load the `fmic
       <td><a href="https://fmicon.dev/docs/svg">Guide</a></td>
     </tr>
     <tr>
+      <td align="center"><img src="https://cdn.simpleicons.org/iconify/1769AA" width="24" alt=""></td>
+      <td>Iconify</td>
+      <td colspan="2">Use the <code>fmicon</code> and <code>fmicon-color</code> icon sets</td>
+      <td><a href="docs/iconify.md">Guide</a></td>
+    </tr>
+    <tr>
       <td align="center"><img src="https://cdn.simpleicons.org/angular/E23237" width="24" alt=""></td>
       <td>Angular</td>
       <td colspan="2">Copy ready code from any icon's page</td>
