@@ -266,6 +266,7 @@ A small app with Vite is in [examples/vanilla](examples/vanilla).
 - [Next.js](examples/nextjs/README.md)
 - [Astro](examples/astro/README.md)
 - [Angular](examples/angular/README.md)
+- [React Native (Expo)](examples/react-native/README.md)
 
 ## Bundle size
 

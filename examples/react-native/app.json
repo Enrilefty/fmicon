@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "fmicon example",
+    "slug": "fmicon-react-native-example",
+    "version": "1.0.0",
+    "platforms": ["ios", "android"],
+    "userInterfaceStyle": "light"
+  }
+}
