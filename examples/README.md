@@ -6,6 +6,7 @@ This folder holds one small example per framework or setup. Each example lists w
 | --- | --- | --- | --- |
 | [Plain HTML](plain-html/index.html) | None | Zero-build SVG icons from the CDN, sized with `width`/`height`, coloured with CSS filters | Open `index.html` in a browser, or `npx serve .` |
 | [React](react/README.md) | React + Vite | Named imports, `size`/`color`/`variant`/`title` props, text colour, `aria-label`, swapping icons with state | `npm install && npm run dev` |
+| [SolidJS](solid/README.md) | SolidJS + Vite | `toSvg()` in a small `Icon` component, sizes/colours/variants/titles, icon-only button, style picker | `cd examples/solid && npm install && npm run dev` |
 | [Vue](vue/README.md) | Vue 3 + Vite | Icon components, `size`/`color`/`variant`/`title`, stroke widths, accessible titles | `cd examples/vue && npm install && npm run dev` |
 | [Nuxt](nuxt/README.md) | Nuxt 4 + Vue | Vue components from `fmicon-vue`, `size`/`color`/`variant`/`title`, icon-only button, style picker, SSR | `cd examples/nuxt && npm install && npm run dev` |
 | [Svelte](svelte/README.md) | Svelte 5 + Vite | `Icon` component with data from `fmicon`, named imports, `size`/`color`/`variant`/`title`, Svelte state | `npm install && npm run dev` |
