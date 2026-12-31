@@ -62,6 +62,10 @@ Give the repository a ⭐ and tell a friend who builds apps.<br>
 </tr>
 </table>
 
+## Claim an issue
+
+Want to work on an existing issue? Comment on it first so we can assign it to you and avoid duplicate work. If you find fmicon useful, you're also welcome to give the repository a ⭐ — it helps other people discover the project. Starring is entirely optional, though: it's never a condition for claiming an issue or contributing, and we're grateful for your help either way.
+
 ## Report a problem
 
 Please [search the open issues](https://github.com/Kakahaja07/fmicon/issues) first. If someone already reported it, add a 👍 to their issue instead.
