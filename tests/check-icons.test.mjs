@@ -16,7 +16,9 @@ function check(icons, change = () => {}) {
     writeFileSync(join(dir, "icons.json"), JSON.stringify(icons));
     for (const style of STYLES) {
       mkdirSync(join(dir, "icons", style), { recursive: true });
-      for (const slug of ["home", "send-arrow"]) writeFileSync(join(dir, "icons", style, `${slug}.svg`), "<svg/>");
+      for (const { slug } of icons) {
+        if (slug) writeFileSync(join(dir, "icons", style, `${slug}.svg`), "<svg/>");
+      }
     }
     change(join(dir, "icons"));
     return checkIcons(dir);
@@ -31,6 +33,24 @@ test("the published icon set is complete", () => {
 
 test("a complete set has no problems", () => {
   assert.deepEqual(check([home, send]), []);
+});
+
+test("colliding exports name every source, package and style", () => {
+  const slugs = ["arrow-up-2", "arrow-up2", "arrow-up-2-icon", "bell", "bell-icon", "export", "export-icon"];
+  const problems = check(slugs.map((slug) => ({ ...home, slug })));
+  const problem = (name) => problems.find((line) => line.startsWith(`Duplicate export "${name}"`));
+  assert.equal(problems.length, 6);
+
+  assert.match(problem("ArrowUp2"), /"arrow-up-2".*"arrow-up2"/);
+  assert.match(problem("ArrowUp2Icon"), /"arrow-up-2".*"arrow-up2".*"arrow-up-2-icon"/);
+  assert.match(problem("BellIcon"), /"bell".*"bell-icon"/);
+  assert.match(problem("arrowUp2"), /"arrow-up-2".*"arrow-up2"/);
+  assert.match(problem("ExportIcon"), /"export".*"export-icon"/);
+  assert.match(problem("exportIcon"), /"export".*"export-icon"/);
+  for (const pkg of ["fmicon-react", "fmicon-vue", "fmicon-react-native"]) {
+    assert.ok(problem("BellIcon").includes(pkg));
+  }
+  for (const style of STYLES) assert.ok(problem("BellIcon").includes(style));
 });
 
 test("hidden files are left out", () => {

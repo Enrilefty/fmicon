@@ -11,6 +11,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { exportProblems, iconNames } from "./icon-exports.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = join(ROOT, "src/content/free-icons");
@@ -40,43 +41,16 @@ for (const style of STYLES) {
   });
 }
 
-const RESERVED = new Set(
-  ("break case catch class const continue debugger default delete do else enum export extends false finally for " +
-    "function if import in instanceof new null return super switch this throw true try typeof var void while with " +
-    "yield let static implements interface package private protected public await arguments eval undefined").split(" "),
-);
-
-function pascalCase(slug) {
-  const name = slug
-    .split(/[^a-zA-Z0-9]+/)
-    .filter(Boolean)
-    .map((word) => word[0].toUpperCase() + word.slice(1))
-    .join("");
-  return /^\d/.test(name) ? `Icon${name}` : name;
-}
-
-function camelCase(slug) {
-  const pascal = pascalCase(slug);
-  const name = pascal[0].toLowerCase() + pascal.slice(1);
-  return RESERVED.has(name) ? `${name}Icon` : name;
-}
-
 const icons = base.map((icon, i) => ({
   slug: icon.slug,
   name: icon.name,
   category: icon.category,
-  component: pascalCase(icon.slug),
-  data: camelCase(icon.slug),
+  ...iconNames(icon.slug),
   variants: Object.fromEntries(STYLES.map((style) => [style, sources[style][i].body])),
 }));
 
-for (const key of ["component", "data"]) {
-  const seen = new Set();
-  for (const icon of icons) {
-    if (seen.has(icon[key])) throw new Error(`Duplicate ${key} name "${icon[key]}"`);
-    seen.add(icon[key]);
-  }
-}
+const problems = exportProblems(icons, STYLES);
+if (problems.length) throw new Error(problems.join("\n"));
 
 // ---------------------------------------------------------------------------
 // Helpers

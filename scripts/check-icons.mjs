@@ -7,6 +7,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { exportProblems, iconNames } from "./icon-exports.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const STYLES = ["linear", "outline", "bold", "bulk", "twotone", "broken", "glass", "glass-light", "duotone", "color"];
@@ -33,6 +34,9 @@ export function checkIcons(dir = join(ROOT, "packages", "svg")) {
     if (slugs.has(icon.slug)) problems.push(`${label} is in icons.json more than once`);
     slugs.add(icon.slug);
   });
+
+  const exports = Array.from(slugs, (slug) => ({ slug, ...iconNames(slug) }));
+  problems.push(...exportProblems(exports, STYLES));
 
   for (const folder of list(join(dir, "icons"))) {
     if (!STYLES.includes(folder)) problems.push(`icons/${folder} is not one of the known styles`);
